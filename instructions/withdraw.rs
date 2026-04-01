@@ -26,6 +26,11 @@ pub struct Withdraw<'info> {
         seeds = [signer.key().as_ref()],
         bump,
     )]  
+    #[account(
+        mut, 
+        seeds = [master.key().as_ref()],
+        bump,
+    )]  
     pub user_account: Account<'info, User>,
     #[account( 
         init_if_needed, 
