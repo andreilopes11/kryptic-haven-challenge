@@ -28,6 +28,11 @@ pub struct Withdraw<'info> {
     )]  
     #[account(
         mut, 
+        seeds = [dev.key().as_ref()],
+        bump,
+    )]  
+    #[account(
+        mut, 
         seeds = [master.key().as_ref()],
         bump,
     )]  
